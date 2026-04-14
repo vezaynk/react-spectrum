@@ -52,6 +52,11 @@ export interface NumberFieldRenderProps {
    */
   isInvalid: boolean,
   /**
+   * Whether the number field is read only.
+   * @selector [data-readonly]
+   */
+  isReadOnly: boolean,
+  /**
    * Whether the number field is required.
    * @selector [data-required]
    */
@@ -119,7 +124,8 @@ export const NumberField = /*#__PURE__*/ (forwardRef as forwardRefType)(function
       isDisabled: props.isDisabled || false,
       isInvalid: validation.isInvalid || false,
       isPending: state.isPending,
-      isRequired: props.isRequired || false
+      isRequired: props.isRequired || false,
+      isReadOnly: props.isReadOnly || false
     },
     defaultClassName: 'react-aria-NumberField'
   });
@@ -155,6 +161,7 @@ export const NumberField = /*#__PURE__*/ (forwardRef as forwardRefType)(function
         ref={ref}
         slot={props.slot || undefined}
         data-disabled={props.isDisabled || undefined}
+        data-readonly={props.isReadOnly || undefined}
         data-pending={state.isPending || undefined}
         data-required={props.isRequired || undefined}
         data-invalid={validation.isInvalid || undefined} />
